@@ -264,7 +264,7 @@ release:github:
 build-sonar:
   stage: build-sonar
   image: 
-    name: sonarsource/sonar-scanner-cli:11
+    name: sonarsource/sonar-scanner-cli:12
     entrypoint: [""]
   cache:
     policy: pull-push
