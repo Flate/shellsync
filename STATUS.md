@@ -8,17 +8,17 @@
 - Tests pass on the Windows runner (pwsh 7.6.10, Windows PowerShell 5.1.26100, nu 0.117.0, Git Bash 5.3, MSYS2 bash 5.3, Cygwin bash 5.2)
 - GitLab CI pipeline passes on GitLab, including `test:windows` and the release jobs
 - Tests also pass on the Windows runner built with the GNU toolchain (`test:windows-gnu`, Rust 1.100.0, no Visual Studio Build Tools)
-- Released 0.2.0 (`v0.2.0`, Windows PowerShell 5.1 support): binaries and `SHA256SUMS` in the package registry, which anyone can download from through the API URLs (the release page's `/downloads/` links ask for a login)
-- 0.1.0 and 0.2.0 also on GitHub releases (`Flate/shellsync`), added by hand with `gh` from the GitLab package files (checksums verified); later releases come from `release:github`
+- Released 0.2.1 (`v0.2.1`, cmd with clink): binaries and `SHA256SUMS` in the package registry, which anyone can download from through the API URLs (the release page's `/downloads/` links ask for a login)
+- Every release also on GitHub releases (`Flate/shellsync`): 0.1.0 and 0.2.0 added by hand with `gh` from the GitLab package files (checksums verified), 0.2.1 by `release:github` in the tag pipeline
 - In daily use through the developer's dotfiles (version pinned there) on macOS, Linux and Windows
 - Shells start normally when the binary or the generated files are missing
-- cmd with clink (branch `feat/cmd-clink`, not merged): generation, hook, parse check; tests pass on the Windows runner with clink 1.9.37, which runs the hook in `clink lua`
+- cmd with clink (since 0.2.1): generation, hook, parse check; tests pass on the Windows runner with clink 1.9.37, which runs the hook in `clink lua`
 
 ## In progress
 
 Improvement plan, steps 1–13b done (housekeeping, test fix, CI, file permissions, hook robustness, one module per shell with the `sh` key, `[tool.X]` conditions, nushell re-checks tools at startup, `.zshenv`/`.zshrc` split and `--exe`, release builds, `check` and `build` parse with each shell, PowerShell 7, Windows, bash, bash on Windows).
 
-cmd with clink on `feat/cmd-clink`: not yet tried in an interactive cmd (the tests can't inject clink: it needs a console), so the first-prompt rebuild and `clink.reload()`, and the hook's startup cost, are unverified there.
+cmd with clink: not yet tried in an interactive cmd (the tests can't inject clink: it needs a console), so the first-prompt rebuild and `clink.reload()`, and the hook's startup cost, are unverified there.
 
 ## Known issues
 
@@ -28,8 +28,8 @@ cmd with clink on `feat/cmd-clink`: not yet tried in an interactive cmd (the tes
 
 ## Next steps
 
-- GitHub releases (`release:github`): untested until the next tag; needs the `GITHUB_TOKEN` CI/CD variable set first (see README, Development). A dry run on the default branch only prints what it would do
-- cmd with clink: try it in an interactive cmd on Windows (`shellsync install`, then a new cmd; edit the config, new cmd; Ctrl-X Ctrl-R), measure the hook's startup cost, then merge and update the dotfiles' hook partials (`shellsync hook clink`)
+- Dotfiles: pin 0.2.1 and add the clink hook partial (`shellsync hook clink`)
+- cmd with clink: try it in an interactive cmd on Windows (`shellsync install`, then a new cmd; edit the config, new cmd; Ctrl-X Ctrl-R), measure the hook's startup cost
 
 ## Constraints
 
